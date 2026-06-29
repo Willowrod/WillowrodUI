@@ -44,23 +44,23 @@ public struct TitledTextField: View {
     @State private var editing = false
     public var body: some View {
         return VStack(alignment: .leading, spacing: 2){
-            SecondaryText(title, colour: .black)
+            SecondaryText(title, colour: .primary)
             ZStack(alignment: .trailing){
                 Group{
                     if protected && isSecured {
-                        SecureField("", text: value ).foregroundColor(.black).textFieldStyle(CustomTextFieldStyle()).disableAutocorrection(true)
+                        SecureField("", text: value ).foregroundColor(.primary).textFieldStyle(CustomTextFieldStyle()).disableAutocorrection(true)
                             .autoCap(type: autoCapitalised)
                     } else {
                         TextField("", text: value, onEditingChanged: {edit in
                             self.editing = edit
                             self.editAction(value.wrappedValue)
                         })
-                        .foregroundColor(.black).textFieldStyle(CustomTextFieldStyle()).disableAutocorrection(true)
+                        .foregroundColor(.primary).textFieldStyle(CustomTextFieldStyle()).disableAutocorrection(true)
                         .textContentType(textContextType ?? .none)
                         .autoCap(type: autoCapitalised)
                         .keyboard(type: keyboardType)
                     }
-                }.padding(.trailing, 40).background(Color.white).cornerRadius(10).overlay(
+                }.padding(.trailing, 40).background(Color(.systemBackground)).cornerRadius(10).overlay(
                     RoundedRectangle(cornerRadius: 10)
                         .stroke(scoreColour(error: error), lineWidth: 1)
                 )
@@ -100,7 +100,7 @@ public struct TitledTextField: View {
 
     func hintColour(error: String?) -> Color{
         if error == nil {
-            return .black
+            return .primary
         } else {
             return .red
         }
@@ -133,7 +133,7 @@ public struct TitledTextFieldShort: View {
     @State private var editing = false
     public var body: some View {
         return VStack(alignment: .leading, spacing: 2){
-            SecondaryText(title, colour: .black)
+            SecondaryText(title, colour: .primary)
             ZStack(alignment: .trailing){
                 Group{
 
@@ -141,9 +141,9 @@ public struct TitledTextFieldShort: View {
                             self.editing = edit
                         editAction(value.wrappedValue)
                         })
-                        .foregroundColor(.black).textFieldStyle(CustomTextFieldStyle()).disableAutocorrection(true)
+                        .foregroundColor(.primary).textFieldStyle(CustomTextFieldStyle()).disableAutocorrection(true)
                         .keyboard(type: keyboardType)
-                }.padding(.trailing, 40).background(Color.white).cornerRadius(10).overlay(
+                }.padding(.trailing, 40).background(Color(.systemBackground)).cornerRadius(10).overlay(
                     RoundedRectangle(cornerRadius: 10)
                         .stroke(scoreColour(error: error), lineWidth: 1)
                 )
@@ -162,7 +162,7 @@ public struct TitledTextFieldShort: View {
 
     func hintColour(error: String?) -> Color{
         if error == nil {
-            return .black
+            return .primary
         } else {
             return .red
         }
@@ -191,9 +191,9 @@ public struct TitledTextEditor: View {
     public var body: some View {
         return VStack(alignment: .leading, spacing: 2){
             if let title {
-                SecondaryText( title, colour: .black)
+                SecondaryText( title, colour: .primary)
             }
-            TextEditor(text: value).foregroundColor(.black).textFieldStyle(CustomTextFieldStyle()).disableAutocorrection(true).frame(height: 100).cornerRadius(10).overlay(
+            TextEditor(text: value).foregroundColor(.primary).textFieldStyle(CustomTextFieldStyle()).disableAutocorrection(true).frame(height: 100).cornerRadius(10).overlay(
                 RoundedRectangle(cornerRadius: 10)
                     .stroke(scoreColour(error: error), lineWidth: 1)
             )
@@ -211,7 +211,7 @@ public struct TitledTextEditor: View {
 
     func hintColour(error: String?) -> Color{
         if error == nil {
-            return .black
+            return .primary
         } else {
             return .red
         }
@@ -233,7 +233,7 @@ public struct CustomTextFieldStyle: TextFieldStyle {
     public func _body(configuration: TextField<Self._Label>) -> some View {
         configuration
             .padding(.horizontal, 10)
-            .background(Color.white)
+            .background(Color(.systemBackground))
             .frame(height: 30)
             .focused($textFieldFocused)
             .onTapGesture {
@@ -272,11 +272,11 @@ public struct TitledDateField: View {
     public var body: some View {
         return VStack(alignment: .leading, spacing: 2){
             if let title {
-                SecondaryText( title, colour: .black)
+                SecondaryText( title, colour: .primary)
             }
             VStack(alignment: .trailing){
                 HStack{
-                    SecondaryText( value.wrappedValue.toReadableDate(), size: 16, colour: .black)
+                    SecondaryText( value.wrappedValue.toReadableDate(), size: 16, colour: .primary)
                     Spacer()
                     if !value.wrappedValue.isEmpty {
                         Button(action: {
@@ -285,7 +285,7 @@ public struct TitledDateField: View {
                             Image(systemName: "xmark.circle").resizable().frame(width: 20, height: 20).foregroundColor(Color.gray)
                         }
                     }
-                }.frame(maxWidth: .infinity, minHeight: 54, maxHeight: 54, alignment: .leading).padding(.leading, 10).padding(.trailing, 10).background(Color.white).cornerRadius(10).overlay(
+                }.frame(maxWidth: .infinity, minHeight: 54, maxHeight: 54, alignment: .leading).padding(.leading, 10).padding(.trailing, 10).background(Color(.systemBackground)).cornerRadius(10).overlay(
                     RoundedRectangle(cornerRadius: 10)
                         .stroke(scoreColour(error: error), lineWidth: 1)
                 ).tappable({
@@ -316,7 +316,7 @@ public struct TitledDateField: View {
 
     func hintColour(error: String?) -> Color{
         if error == nil {
-            return .black
+            return .primary
         } else {
             return .red
         }
@@ -345,7 +345,7 @@ public struct TitledTextField_Previews: PreviewProvider {
                 TitledTextEditor(title: "Competency Cloud App Multi Line", value: $multilineValue, error: "Error")
                 TitledTextEditor(title: nil, value: $multilineValue, error: nil)
             }
-        }.frame(maxWidth: .infinity).background(Color.white)
+        }.frame(maxWidth: .infinity).background(Color(.systemBackground))
     }
 }
 

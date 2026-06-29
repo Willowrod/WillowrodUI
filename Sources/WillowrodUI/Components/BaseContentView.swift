@@ -14,7 +14,6 @@ public struct BaseContentView<Content: View>: View {
     let wrdService = WillowrodUIService.instance
         @ViewBuilder var content: Content
     var shim = colourShim
-    var background = colourWhite
     public var body: some View {
         
         GeometryReader{proxy in
@@ -33,7 +32,16 @@ public struct BaseContentView<Content: View>: View {
                         AnyView(alert)
                     }.frame(maxWidth: .infinity, maxHeight: .infinity).background(shim)
                 }
-            }.frame(maxWidth: .infinity, maxHeight: .infinity).background(background).task(id: proxy.size) {
+            }.frame(maxWidth: .infinity, maxHeight: .infinity)
+                .background {
+                    LinearGradient(
+                        gradient: Gradient(colors: [.orange, .yellow]),
+                        startPoint: .top,
+                        endPoint: .bottom
+                    )
+                    .ignoresSafeArea()
+                }
+                .task(id: proxy.size) {
                 SessionService.shared.screenWidth = proxy.size.width
                 SessionService.shared.screenHeight = proxy.size.height
             }

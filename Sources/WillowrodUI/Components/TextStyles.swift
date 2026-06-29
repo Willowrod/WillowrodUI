@@ -26,7 +26,7 @@ import SwiftUI
  */
 
 public struct HeaderText: View {
-    public init(_ text: String, size: CGFloat = 18, align: TextAlignment = .center, colour: Color = .black) {
+    public init(_ text: String, size: CGFloat = 18, align: TextAlignment = .center, colour: Color = .primary) {
         self.text = text
         self.size = size
         self.align = align
@@ -35,14 +35,14 @@ public struct HeaderText: View {
     let text: String
     var size: CGFloat = 18
     var align: TextAlignment = .center
-    var colour: Color = .black
+    var colour: Color = .primary
     public var body: some View {
         Text(text).font(.system(size: size)).foregroundColor(colour).multilineTextAlignment(align)
     }
 }
 
 public struct SingleLineHeaderText: View {
-    public init(text: String, size: CGFloat = 18, align: TextAlignment = .center, colour: Color = .black) {
+    public init(text: String, size: CGFloat = 18, align: TextAlignment = .center, colour: Color = .primary) {
         self.text = text
         self.size = size
         self.align = align
@@ -51,14 +51,14 @@ public struct SingleLineHeaderText: View {
     let text: String
     var size: CGFloat = 18
     var align: TextAlignment = .center
-    var colour: Color = .black
+    var colour: Color = .primary
     public var body: some View {
         Text(text).font(.system(size: size)).foregroundColor(colour).multilineTextAlignment(align).minimumScaleFactor(0.01).lineLimit(1)
     }
 }
 
 public struct VariableLineHeaderText: View {
-    public init(text: String, size: CGFloat = 18, align: TextAlignment = .center, colour: Color = .black, lines: Int) {
+    public init(text: String, size: CGFloat = 18, align: TextAlignment = .center, colour: Color = .primary, lines: Int) {
         self.text = text
         self.size = size
         self.align = align
@@ -68,7 +68,7 @@ public struct VariableLineHeaderText: View {
     let text: String
     var size: CGFloat = 18
     var align: TextAlignment = .center
-    var colour: Color = .black
+    var colour: Color = .primary
     var lines: Int = 1
     public var body: some View {
         Text(text).font(.system(size: size)).foregroundColor(colour).multilineTextAlignment(align).minimumScaleFactor(0.01).lineLimit(lines)
@@ -84,7 +84,7 @@ public struct VariableLineHeaderText: View {
  */
 
 public struct BodyText: View {
-    public init(text: String, size: CGFloat = 14, align: TextAlignment = .center, colour: Color = .black) {
+    public init(text: String, size: CGFloat = 14, align: TextAlignment = .center, colour: Color = .primary) {
         self.text = text
         self.size = size
         self.align = align
@@ -93,14 +93,14 @@ public struct BodyText: View {
     let text: String
     var size: CGFloat = 14
     var align: TextAlignment = .center
-    var colour: Color = .black
+    var colour: Color = .primary
     public var body: some View {
         Text(text).font(.system(size: size)).foregroundColor(colour).multilineTextAlignment(align)
     }
 }
 
 public struct SingleLineBodyText: View {
-    public init(text: String, size: CGFloat = 14, align: TextAlignment = .center, colour: Color = .black) {
+    public init(text: String, size: CGFloat = 14, align: TextAlignment = .center, colour: Color = .primary) {
         self.text = text
         self.size = size
         self.align = align
@@ -109,14 +109,14 @@ public struct SingleLineBodyText: View {
     let text: String
     var size: CGFloat = 14
     var align: TextAlignment = .center
-    var colour: Color = .black
+    var colour: Color = .primary
     public var body: some View {
         Text(text).font(.system(size: size)).foregroundColor(colour).multilineTextAlignment(align).minimumScaleFactor(0.01).lineLimit(1)
     }
 }
 
 public struct VariableLineBodyText: View {
-    public init(text: String, size: CGFloat = 14, align: TextAlignment = .center, colour: Color = .black, lines: Int) {
+    public init(text: String, size: CGFloat = 14, align: TextAlignment = .center, colour: Color = .primary, lines: Int) {
         self.text = text
         self.size = size
         self.align = align
@@ -126,7 +126,7 @@ public struct VariableLineBodyText: View {
     let text: String
     var size: CGFloat = 14
     var align: TextAlignment = .center
-    var colour: Color = .black
+    var colour: Color = .primary
     var lines: Int = 1
     public var body: some View {
         Text(text).font(.system(size: size)).foregroundColor(colour).multilineTextAlignment(align).minimumScaleFactor(0.01).lineLimit(lines)
@@ -135,7 +135,7 @@ public struct VariableLineBodyText: View {
 
 
 public struct OptionalText: View {
-    public init(text: String?, size: CGFloat = 14, align: TextAlignment = .center, colour: Color = .black, action: (() -> Void)?) {
+    public init(text: String?, size: CGFloat = 14, align: TextAlignment = .center, colour: Color = .primary, action: (() -> Void)?) {
         self.text = text
         self.size = size
         self.align = align
@@ -145,7 +145,7 @@ public struct OptionalText: View {
     let text: String?
     var size: CGFloat = 14
     var align: TextAlignment = .center
-    var colour: Color = .black
+    var colour: Color = .primary
     var action: (() -> Void)? = nil
     public var body: some View {
         if let text, !text.isEmpty {
@@ -156,7 +156,7 @@ public struct OptionalText: View {
 }
 
 public struct SpacedBodyText: View {
-    public init(text: String, size: CGFloat = 14, spacing: CGFloat = 2, align: TextAlignment = .center, colour: Color = .black) {
+    public init(text: String, size: CGFloat = 14, spacing: CGFloat = 2, align: TextAlignment = .center, colour: Color = .primary) {
         self.text = text
         self.size = size
         self.spacing = spacing
@@ -167,7 +167,7 @@ public struct SpacedBodyText: View {
     var size: CGFloat = 14
     var spacing: CGFloat = 2
     var align: TextAlignment = .center
-    var colour: Color = .black
+    var colour: Color = .primary
     public var body: some View {
         Text(text).font(.system(size: size)).foregroundColor(colour).multilineTextAlignment(align).lineSpacing(spacing)
     }
@@ -184,7 +184,7 @@ public struct SpacedBodyText: View {
  */
 
 public struct SecondaryText: View {
-    public init(_ text: String, size: CGFloat = 14, align: TextAlignment = .center, colour: Color = .black) {
+    public init(_ text: String, size: CGFloat = 14, align: TextAlignment = .center, colour: Color = .primary) {
         self.text = text
         self.size = size
         self.align = align
@@ -193,7 +193,7 @@ public struct SecondaryText: View {
     let text: String
     var size: CGFloat = 14
     var align: TextAlignment = .center
-    var colour: Color = .black
+    var colour: Color = .primary
     public var body: some View {
         Text(text).font(.system(size: size)).foregroundColor(colour).multilineTextAlignment(align).fixedSize(horizontal: false, vertical: true)
     }

@@ -12,29 +12,32 @@ public struct MainButton: View {
     var width: CGFloat?
     var fullWidth: Bool = false
     var height: CGFloat = 44
-    var colour: Color = Color("Clear")
-    var textColour: Color = Color("Black")
+    var colour: Color = .clear
+    var textColour: Color = .primary
     var enabled: Bool
     let action: () -> Void
     
-    public init(_ text: String, width: CGFloat? = nil, fullWidth: Bool = false, height: CGFloat = 44, colour: Color = Color("Clear"), textColour: Color = Color("Black"), enabled: Bool = true, action: @escaping () -> Void) {
+    public init(_ text: String, width: CGFloat? = nil, fullWidth: Bool = false, height: CGFloat = 44, colour: Color = .clear, textColour: Color = .primary, enabled: Bool = true, action: @escaping () -> Void) {
         self.text = text
         self.width = width
         self.enabled = enabled
         self.action = action
         self.height = height
         self.fullWidth = fullWidth
+        self.colour = colour
+        self.textColour = textColour
     }
     
    public var body: some View {
         HStack(alignment: .center) {
-            HeaderText(text, size: 20).padding(10)
+            HeaderText(text, size: 20, colour: textColour).padding(10)
         }
           .if(width != nil){$0.frame(width: width)}
            .if(fullWidth){
                $0.frame(maxWidth: .infinity)
            }
-           .border(Color.black, width: 1)
+           .background(colour)
+           .border(Color.primary, width: 1)
            .if(enabled){
             $0.tappable{
                 action()
@@ -50,21 +53,23 @@ public struct MainButton: View {
    
 public struct MessageButton: View {
     let text: String
-    var colour: Color = Color("Clear")
-    var textColour: Color = Color("Black")
+    var colour: Color = .clear
+    var textColour: Color = .primary
     let action: () -> Void
     
-    public init(_ text: String, colour: Color = Color("Clear"), textColour: Color = Color("Black"), action: @escaping () -> Void) {
+    public init(_ text: String, colour: Color = .clear, textColour: Color = .primary, action: @escaping () -> Void) {
         self.text = text
+        self.colour = colour
+        self.textColour = textColour
         self.action = action
     }
     
    public var body: some View {
         HStack(alignment: .center) {
-            HeaderText(text, size: 14, colour: .black).padding(2)
+            HeaderText(text, size: 14, colour: textColour).padding(2)
         }.frame(maxWidth: .infinity)
-           .background(.white)
-         .border(Color.black, width: 1)
+           .background(colour)
+         .border(Color.primary, width: 1)
          .tappable{
                 action()
          }
