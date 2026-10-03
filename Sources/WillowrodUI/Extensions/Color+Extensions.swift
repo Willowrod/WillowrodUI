@@ -34,7 +34,14 @@ extension Color{
         )
     }
     
-  
+    static var systemBackgroundColor: Color {
+#if os(macOS)
+        Color(nsColor: .windowBackgroundColor)
+#else
+        Color(.systemBackground)
+#endif
+    }
+   
 }
 
 let colourRed = Color(hex: "FF0000")

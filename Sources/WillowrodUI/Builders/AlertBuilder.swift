@@ -142,7 +142,7 @@ struct AlertBuild: View {
                     }.frame(maxWidth: .infinity, alignment: .trailing)
                     
                     
-                }.frame(maxWidth: 500, minHeight: 30).padding(4).background(Color(.systemBackground))
+                }.frame(maxWidth: 500, minHeight: 30).padding(4).background(Color.systemBackgroundColor)
     }
 }
 

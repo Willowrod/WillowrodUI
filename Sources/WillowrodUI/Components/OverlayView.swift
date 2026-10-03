@@ -34,7 +34,7 @@ struct WillowrodCardView<Content: View>: View {
     public var body: some View {
         ZStack {
             content
-        }.background(Color(.systemBackground)).clipShape(RoundedRectangle(cornerRadius: 10)).shadow(radius: 2)
+        }.background(Color.systemBackgroundColor).clipShape(RoundedRectangle(cornerRadius: 10)).shadow(radius: 2)
         
     }
 }

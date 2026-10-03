@@ -60,7 +60,7 @@ public struct TitledTextField: View {
                         .autoCap(type: autoCapitalised)
                         .keyboard(type: keyboardType)
                     }
-                }.padding(.trailing, 40).background(Color(.systemBackground)).cornerRadius(10).overlay(
+                }.padding(.trailing, 40).background(Color.systemBackgroundColor).cornerRadius(10).overlay(
                     RoundedRectangle(cornerRadius: 10)
                         .stroke(scoreColour(error: error), lineWidth: 1)
                 )
@@ -143,7 +143,7 @@ public struct TitledTextFieldShort: View {
                         })
                         .foregroundColor(.primary).textFieldStyle(CustomTextFieldStyle()).disableAutocorrection(true)
                         .keyboard(type: keyboardType)
-                }.padding(.trailing, 40).background(Color(.systemBackground)).cornerRadius(10).overlay(
+                }.padding(.trailing, 40).background(Color.systemBackgroundColor).cornerRadius(10).overlay(
                     RoundedRectangle(cornerRadius: 10)
                         .stroke(scoreColour(error: error), lineWidth: 1)
                 )
@@ -233,7 +233,7 @@ public struct CustomTextFieldStyle: TextFieldStyle {
     public func _body(configuration: TextField<Self._Label>) -> some View {
         configuration
             .padding(.horizontal, 10)
-            .background(Color(.systemBackground))
+            .background(Color.systemBackgroundColor)
             .frame(height: 30)
             .focused($textFieldFocused)
             .onTapGesture {
@@ -285,7 +285,7 @@ public struct TitledDateField: View {
                             Image(systemName: "xmark.circle").resizable().frame(width: 20, height: 20).foregroundColor(Color.gray)
                         }
                     }
-                }.frame(maxWidth: .infinity, minHeight: 54, maxHeight: 54, alignment: .leading).padding(.leading, 10).padding(.trailing, 10).background(Color(.systemBackground)).cornerRadius(10).overlay(
+                }.frame(maxWidth: .infinity, minHeight: 54, maxHeight: 54, alignment: .leading).padding(.leading, 10).padding(.trailing, 10).background(Color.systemBackgroundColor).cornerRadius(10).overlay(
                     RoundedRectangle(cornerRadius: 10)
                         .stroke(scoreColour(error: error), lineWidth: 1)
                 ).tappable({
@@ -345,7 +345,7 @@ public struct TitledTextField_Previews: PreviewProvider {
                 TitledTextEditor(title: "Competency Cloud App Multi Line", value: $multilineValue, error: "Error")
                 TitledTextEditor(title: nil, value: $multilineValue, error: nil)
             }
-        }.frame(maxWidth: .infinity).background(Color(.systemBackground))
+        }.frame(maxWidth: .infinity).background(Color.systemBackgroundColor)
     }
 }
 
